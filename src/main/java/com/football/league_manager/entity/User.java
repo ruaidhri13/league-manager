@@ -67,4 +67,42 @@ public class User {
     public String getPassword() {
         return password;
     }
+
+    // --- MANUAL SETTERS (Since Lombok is broken) ---
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setRoles(Set<Role> roles) {
+        this.roles = roles;
+    }
+
+    public void setManagedLeagues(Set<League> managedLeagues) {
+        this.managedLeagues = managedLeagues;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public Set<League> getManagedLeagues() {
+        return managedLeagues;
+    }
 }
