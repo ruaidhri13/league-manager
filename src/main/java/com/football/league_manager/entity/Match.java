@@ -1,5 +1,6 @@
 package com.football.league_manager.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -95,16 +96,19 @@ public class Match {
         this.roundNumber = roundNumber;
     }
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "league_id", nullable = false)
+    @JsonIgnoreProperties({"teams", "admins", "matches"}) // Stop infinite loops
     private League league;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "home_team_id")
+    @JsonIgnoreProperties({"league", "players"}) // Just show team name/id
     private Team homeTeam;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "away_team_id")
+    @JsonIgnoreProperties({"league", "players"}) // Just show team name/id
     private Team awayTeam;
 
     @Column(name = "home_score")

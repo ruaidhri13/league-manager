@@ -44,8 +44,12 @@ public class WebSecurityConfig {
                 .exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth ->
-                        auth.requestMatchers("/api/auth/**").permitAll()
+                        auth.requestMatchers("/api/auth/**").permitAll() // Login/Register
                                 .requestMatchers("/api/test/**").permitAll()
+                                // NEW: Allow anyone to VIEW leagues, matches, and teams
+                                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/leagues/**").permitAll()
+                                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/teams/**").permitAll()
+                                // Everything else (like Creating a league) requires login
                                 .anyRequest().authenticated()
                 );
 
