@@ -32,6 +32,7 @@ public class Team {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "league_id", nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({"teams", "admins"})
     private League league;
 
     @OneToMany(mappedBy = "team", cascade = CascadeType.ALL, orphanRemoval = true)

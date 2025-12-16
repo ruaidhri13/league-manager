@@ -1,5 +1,6 @@
 package com.football.league_manager.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -40,6 +41,7 @@ public class User {
 
     // Relationship: User manages many Leagues (The 'League Admin' concept)
     @ManyToMany
+    @JsonIgnore
     @JoinTable(
             name = "league_admins",
             joinColumns = @JoinColumn(name = "user_id"),
