@@ -46,4 +46,25 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "league_id")
     )
     private Set<League> managedLeagues = new HashSet<>();
+
+    // Manually adding this because Lombok is being stubborn
+    public Set<Role> getRoles() {
+        return roles;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
 }

@@ -25,4 +25,44 @@ public class Goal {
 
     @Column(name = "is_own_goal")
     private boolean isOwnGoal = false;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Match getMatch() {
+        return match;
+    }
+
+    public void setMatch(Match match) {
+        this.match = match;
+    }
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
+    public Integer getMinute() {
+        return minute;
+    }
+
+    public void setMinute(Integer minute) {
+        this.minute = minute;
+    }
+
+    public boolean isOwnGoal() {
+        return isOwnGoal;
+    }
+
+    public void setOwnGoal(boolean ownGoal) {
+        isOwnGoal = ownGoal;
+    }
 }

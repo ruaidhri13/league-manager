@@ -15,6 +15,22 @@ public class Role {
     @Column(length = 20)
     private RoleName name;
 
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public RoleName getName() {
+        return name;
+    }
+
+    public void setName(RoleName name) {
+        this.name = name;
+    }
+
     public enum RoleName {
         ROLE_USER,
         ROLE_SITE_ADMIN
